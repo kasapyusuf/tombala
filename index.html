@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kasabın Tombala</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#c41e3a">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- PWA Settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Tombala">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Kasabın Tombala">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="icon" href="logo-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <img src="logo.png" alt="Kasabın Tombala Logo" class="main-logo"
+                style="width: 200px; height: 200px; margin-bottom: 1rem; border-radius: 15px; box-shadow: 0 8px 32px rgba(196, 30, 58, 0.3);">
+            <h1>Kasabın Tombala</h1>
+            <p>1–99 · Kartlarla veya kartsız oyna</p>
+        </header>
+
+        <main>
+            <!-- Setup Section -->
+            <section id="setup-section" class="setup-container">
+                <div class="setup-card">
+                    <h2>Oyuncu Kartları</h2>
+                    <p>Rastgele kartlar oluşturun veya her telefonda <a href="./kart.html" style="color: inherit">oyuncu kartını açıp</a> Hazır kartlar bölümünden birer Özgün · 99 kartı seçin.</p>
+
+                    <div class="setup-options">
+                        <div class="input-group">
+                            <label for="player-count">Kart Sayısı (1-10)</label>
+                            <input type="number" id="player-count" required min="1" max="10" value="2" class="num-input">
+                        </div>
+
+                        <div class="setup-actions">
+                            <button class="btn btn-primary" onclick="generateAndShowCards()">
+                                <span class="icon">🎫</span> Kartları Oluştur
+                            </button>
+                            <button class="btn btn-secondary" onclick="skipToGame()">
+                                <span class="icon">⏩</span> Oyuna Başla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card Display Section (Hidden initially) -->
+            <section id="cards-section" class="cards-container hidden">
+                <div class="cards-header">
+                    <h2 tabindex="-1" id="cards-title">Oyuncu Kartları</h2>
+                    <button class="btn btn-secondary" onclick="requestReset(true)">Kuruluma Dön</button>
+                    <button class="btn btn-primary" onclick="startGame()">
+                        <span class="icon">▶️</span> Oyuna Başla
+                    </button>
+                </div>
+
+                <div class="rules-info">
+                    <h3>🏆 Nasıl Kazanılır?</h3>
+                    <div class="rules-grid">
+                        <div class="rule-item">
+                            <span class="rule-badge">1. Çinko</span>
+                            <p>Herhangi bir yatay sıra bittiğinde</p>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-badge">2. Çinko</span>
+                            <p>Herhangi iki yatay sıra bittiğinde</p>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-badge success">TOMBALA</span>
+                            <p>Karttaki tüm numaralar bittiğinde</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p>Kartı açmak için oyuncunun bağlantısını kullanın. Kartlar çekiliş sırasında da erişilebilir.</p>
+                <div id="generated-cards-grid" class="cards-grid">
+                    <!-- Cards will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Main Game Section (Hidden initially) -->
+            <section id="game-section" class="game-container hidden">
+                <div class="game-layout">
+                    <section class="draw-section">
+                        <div class="current-number-container">
+                            <div aria-hidden="true" id="current-number" class="number-display">--</div>
+                            <div class="pulse-ring"></div>
+                        </div>
+
+                        <div class="controls">
+                            <button id="draw-btn" class="btn btn-primary" onclick="drawNumber()">
+                                <span class="icon">🎲</span> Numara Çek
+                            </button>
+
+                            <div class="auto-draw-group">
+                                <button id="auto-draw-btn" aria-pressed="false" class="btn btn-primary" onclick="toggleAutoDraw()">
+                                    <span class="icon">⚡</span> Otomatik Çekiliş
+                                </button>
+                            </div>
+
+                            <div class="settings-group">
+                                <select id="auto-draw-interval" class="interval-select" aria-label="Otomatik çekiliş aralığı">
+                                    <option value="3">3 Sn</option>
+                                    <option value="5" selected>5 Sn</option>
+                                    <option value="10">10 Sn</option>
+                                </select>
+
+                                <select id="speaker-select" class="interval-select" aria-label="Spiker modu">
+                                    <option value="simple" selected>Sade Spiker</option>
+                                    <option value="fun">Eğlenceli Spiker</option>
+                                </select>
+
+                                <button id="voice-btn" aria-pressed="true" class="btn btn-primary" onclick="toggleVoice()"
+                                    aria-label="Spiker sesi" title="Spiker Sesi">
+                                    <span class="icon">🔊</span> <span>Spiker</span>
+                                </button>
+                                <button id="sfx-btn" aria-pressed="true" class="btn btn-primary" onclick="toggleSFX()"
+                                    aria-label="Ses efektleri" title="Oyun Sesleri (Efekt)">
+                                    <span class="icon">🎵</span> <span>Efektler</span>
+                                </button>
+                            </div>
+
+                            <button id="reset-btn" class="btn btn-secondary" onclick="requestReset(false)">
+                                <span class="icon">🔄</span> Sıfırla
+                            </button>
+                            <button id="back-btn" class="btn btn-secondary" onclick="requestReset(true)">
+                                <span class="icon">↩️</span> Kuruluma Dön
+                            </button>
+                        </div>
+
+                        <div id="draw-status" class="sr-only" role="status" aria-atomic="true"></div>
+                        <div class="history-container">
+                            <div class="history-item current">
+                                <span class="history-label">Şimdi:</span>
+                                <span id="draw-current" class="history-number big">-</span>
+                            </div>
+                            <div class="history-divider"></div>
+                            <div class="history-item previous">
+                                <span class="history-label">Önceki:</span>
+                                <span id="draw-previous" class="history-number">-</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="board-section">
+                        <div class="board-header">
+                            <h2>Kalan Numaralar: <span id="remaining-count">99</span></h2>
+                        </div>
+                        <div id="board" class="numbers-grid" aria-hidden="true">
+                            <!-- Numbers will be generated here by JS -->
+                        </div>
+                        <details class="draw-details">
+                            <summary>Çekilen sayılar</summary>
+                            <p id="draw-log">Henüz sayı çekilmedi.</p>
+                        </details>
+                        <details id="card-links" class="draw-details" hidden>
+                            <summary>Oyuncu kartları</summary>
+                            <div id="card-link-list"></div>
+                        </details>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <dialog id="modal" class="modal hidden" aria-labelledby="complete-title">
+            <div class="modal-content">
+                <h3 id="complete-title">Oyun Bitti!</h3>
+                <p>Tüm numaralar çekildi.</p>
+                <button class="btn btn-secondary" autofocus onclick="closeModal()">Çekilişi İncele</button>
+                <button class="btn btn-primary" onclick="closeModal(); resetGameUI()">Yeni Oyun</button>
+            </div>
+        </dialog>
+    </div>
+
+    <script src="rules.js"></script>
+    <script src="phrases.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

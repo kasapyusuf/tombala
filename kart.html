@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#220e17">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Kasabın Tombalası • Oyuncu kartı</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#190f14;color:#fff4e3;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 530px 500px at 50% -140px,#7a243f,transparent)}
+main{max-width:510px;margin:0 auto;padding:clamp(18px,5vh,52px) 14px 24px}
+h1,h2,p{margin:0}
+h1,h2{font-weight:830;line-height:1.13;letter-spacing:-.65px}
+h1{font-size:clamp(23px,6.4vw,31px)}
+h2{font-size:22px}
+p{font-size:15px;line-height:1.5;color:#e4ccd0}
+strong{color:#fff4e3}
+svg{vertical-align:middle}
+button,input{border:1px solid #734451;border-radius:13px;color:inherit;font:inherit;min-width:0}
+button{cursor:pointer;min-height:48px;font-weight:720;background:#39232c;padding:9px 7px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+button:active:enabled{filter:brightness(1.14)}
+:focus-visible{outline:3px solid #9ce9c0;outline-offset:2px}
+button svg{margin-right:5px;vertical-align:-4px}
+.primary,.modes [aria-pressed=true]{background:#ffcc65;border-color:#ffdc9a;color:#38172a}
+.primary{display:block;width:100%;font-size:17px;box-shadow:0 3px 0 #ae6b38}
+.brand,.bar,.line,.buttons,.modes,.tabs{display:flex;align-items:center;gap:9px}
+.bar,.line{justify-content:space-between}
+.brand{gap:12px;margin-bottom:24px}
+.brand svg{flex:none;width:65px;height:65px}
+.kicker{font-weight:830;color:#ffcc65;letter-spacing:1.6px;font-size:12px;margin-bottom:4px}
+.tabs{background:#1e1018;border:1px solid #653246;border-radius:16px;padding:4px;gap:4px;margin-bottom:13px}
+.tabs button,.buttons button,.modes button{flex:1;line-height:1.2;font-size:15px}
+.tabs button{background:transparent;border:0;color:#e4bec9;min-height:44px}
+.tabs [aria-pressed=true]{background:#973049;color:#fff;border:1px solid #d0556f}
+.panel{border:1px solid #633747;background:linear-gradient(145deg,#401f2b,#2a1820);padding:19px;border-radius:21px;box-shadow:0 12px 28px #10060d55}
+.panel h2{margin-bottom:9px}
+.panel label{display:block;margin:20px 0 6px;font-size:14px;font-weight:670}
+input{display:block;background:#1c1017;width:100%;padding:13px 12px;line-height:1.5;font-size:16px}
+input::placeholder{color:#b595a0}
+input[aria-invalid=true]{border-color:#ff8da1}
+#error{color:#ffbbc4;font-size:14px;margin-top:8px}
+#paste .primary{margin-top:14px}
+#recent,#resume{margin-top:14px;background:#402631;border:1px dashed #916375;color:#ffd899;font-size:15px;width:100%}
+.modes{margin:15px 0 18px}
+.modes button{font-size:16px}
+.modes small{display:block;font-size:13px;font-weight:540;margin-top:3px}
+.numbers,.row{display:flex;gap:6px}
+.numbers{margin-top:8px}
+.numbers button{font-size:21px;flex:1 0 0;position:relative;padding:5px}
+.numbers button.saved:after{content:"";position:absolute;height:6px;width:6px;border-radius:50%;background:#96e9b2;top:5px;right:5px}
+#pdf label{margin-top:0}
+#guide,#legend{margin-top:10px;font-size:14px}
+#legend{color:#96e9b2}
+#prompt{margin:3vh auto 0;text-align:center}
+#prompt h2{margin:9px auto 12px}
+#prompt .kicker{margin-top:12px}
+#prompt p{max-width:310px;margin:0 auto 20px}
+#prompt button{width:100%;margin-top:10px}
+#cancel{background:transparent;border-color:transparent;color:#efd1db}
+#storage{color:#ffcc65;margin-top:12px;font-size:14px}
+details{margin-top:18px;font-size:15px}
+details p{font-size:14px;margin-bottom:10px;line-height:1.55}
+summary{color:#ffcc65;font-weight:700;cursor:pointer;min-height:44px;padding:10px 0}
+#play{display:grid;grid-template-areas:"header" "ticket" "actions";grid-template-columns:100%}
+#head{grid-area:header}
+#label{font-size:34px;font-variant-numeric:tabular-nums}
+#change{padding:8px 11px;font-size:15px}
+#progress{margin:21px 0 16px}
+#count{white-space:nowrap;color:#ffcc65;font-weight:810;font-variant-numeric:tabular-nums}
+#stage{font-weight:760}
+#stage.done{color:#96e9b2}
+#track{height:6px;background:#58313e;border-radius:4px;overflow:hidden;margin-top:9px}
+#filled{height:100%;background:#ffcc65;border-radius:4px}
+#ticket{grid-area:ticket;width:100%;padding:7px;background:#b41c36;border:2px solid #ffa640;box-shadow:0 5px 0 #74142a,0 13px 25px #0004;border-radius:18px;align-self:center;justify-self:center}
+#ticket.square{max-width:370px}
+.row{gap:4px}
+.row+.row{margin-top:4px}
+.row>*{min-width:0;flex:1 1 0;border:0;border-radius:8px;padding:0}
+.blank{background:#7f1029;box-shadow:inset 0 1px 4px #480f2555}
+.cell{position:relative;font-size:clamp(18px,5.6vw,29px);font-variant-numeric:tabular-nums;font-weight:820;letter-spacing:-.04em;line-height:1.05;background:#fff5e4;color:#33101d;min-height:clamp(53px,15vw,73px);box-shadow:inset 0 -2px 0 #debb9a}
+.square .cell{font-size:clamp(23px,7.8vw,35px);min-height:clamp(53px,17vw,80px)}
+.cell[aria-pressed=true]{color:#fff5e4;background:#4b1227;box-shadow:inset 0 0 0 1px #ee5a72}
+.cell[aria-pressed=true]:before{content:"";position:absolute;top:5px;right:5px;width:8px;height:4px;border:solid #ffcc65;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.complete .cell[aria-pressed=true]{background:#ffcc65;color:#31131d;box-shadow:inset 0 -2px 0 #c58740}
+.complete .cell[aria-pressed=true]:before{border-color:#31131d}
+#actions{grid-area:actions}
+.buttons{margin:23px 0 14px}
+#clear{background:transparent;color:#f2ccd4}
+#actions p{font-size:14px;margin-top:7px}
+#notice{color:#ffd684}
+#sync{font-size:13px;color:#bb9ca8}
+@media(prefers-reduced-motion:no-preference){
+ #filled{transition:width .15s ease-out}
+ .cell:active{transform:translateY(1px)}
+ .cell[aria-pressed=true]:before{animation:tick .18s ease-out}
+ @keyframes tick{from{opacity:0;transform:scale(.65) rotate(-45deg)}}
+}
+@media(max-width:380px){
+ main{padding:15px 10px 20px}.panel{padding:15px 13px}
+ .brand{gap:9px;margin-bottom:15px}.brand svg{width:54px;height:54px}
+ .numbers button{font-size:20px}.modes button{font-size:15px}
+ .tabs button,.buttons button{font-size:14px}
+ #ticket{padding:5px;border-radius:13px}
+ .row{gap:2px}.row+.row{margin-top:3px}.row>*{border-radius:6px}
+ #ticket:not(.square) .cell{letter-spacing:-.065em}
+ #label{font-size:29px}#progress{margin:15px 0 12px}
+ .buttons{margin:19px 0 12px}details{margin-top:10px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:510px){
+ main{padding:12px;max-width:960px}
+ #choose{display:flex;align-items:flex-start;gap:15px}
+ .side{width:40%}.panel{flex:1;padding:13px 12px}
+ .brand{margin-bottom:12px;gap:8px}.brand svg{width:43px;height:43px}
+ h1{font-size:21px}h2{font-size:19px}.kicker{font-size:11px;letter-spacing:1px}
+ p{font-size:14px}.tabs button{font-size:14px;padding:7px 2px}.tabs svg{display:none}
+ .modes{margin:10px 0}.modes button{padding:7px 3px;font-size:15px}.numbers button{min-height:44px}
+ #prompt{max-width:465px;margin:0 auto}
+ #prompt button{margin-top:7px;min-height:44px}
+ #prompt h2,#prompt .kicker{margin:3px 0 8px}
+ #prompt p{margin-bottom:7px}#prompt>svg{display:none}
+ #play{grid-template-areas:"ticket header" "ticket actions";grid-template-columns:61% minmax(0,1fr);column-gap:14px;grid-template-rows:min-content 1fr}
+ #ticket{padding:5px;align-self:start}
+ .cell{font-size:clamp(18px,3.4vw,28px);min-height:clamp(48px,26vh,78px)}
+ .square .cell{font-size:clamp(22px,5vw,36px);min-height:clamp(46px,21vh,76px)}
+ .row{gap:3px}.row+.row{margin-top:3px}
+ #label{font-size:22px}
+ #change{padding:6px 5px;font-size:14px;min-height:44px;max-width:48%}
+ #change svg,.buttons svg{display:none}
+ #progress{margin:10px 0}.buttons{margin:6px 0 12px}
+ .line,.buttons{gap:6px;font-size:14px}.buttons button{font-size:14px;padding:6px 4px}
+ #actions p,#sync{font-size:13px}details{margin-top:6px}
+}
+
+#share{margin-top:9px;width:100%;color:#ffcf7a;background:transparent;border:0;text-align:left;padding:7px 0;font-size:15px}
+#share svg{margin-right:6px}
+#popup{position:fixed;inset:0;z-index:2;display:flex;padding:16px 10px;background:#110810ea;overflow:auto;overscroll-behavior:contain}
+#popup .panel{margin:auto;flex:none;width:100%;max-width:465px;padding:14px}
+#popup h2{margin:0}
+#popup p{margin:11px 0;font-size:14px}
+#preview{display:block;width:100%;height:auto;max-height:45vh;object-fit:contain;border-radius:14px;-webkit-touch-callout:default;user-select:auto}
+#download{display:block;padding:13px 8px;text-decoration:none;text-align:center;font-weight:780;border-radius:13px}
+#close{min-width:44px;min-height:44px;font-size:25px;line-height:1;padding:0}
+#close svg{margin:0;vertical-align:middle}
+#copyline{margin-top:16px;display:flex;gap:6px}
+#copyline input{flex:1}
+#copyline button{padding:8px 12px}
+#popup #privacy{color:#f6dcb8;margin-bottom:0;font-size:13px}
+#imgError{color:#ffb9c0}
+@media(orientation:landscape) and (max-height:520px) and (min-width:510px){
+ #popup{padding:8px}#popup .panel{max-width:760px;padding:10px}
+ #popup .bar{margin-bottom:8px}
+ .shareGrid{display:grid;grid-template-columns:45% 1fr;gap:14px}
+ #preview{max-height:66vh}
+ #popup p{margin:0 0 8px}
+ #copyline{margin:13px 0 6px}
+ #share{margin:2px 0 0;font-size:14px;min-height:44px}
+}
+#playingTitle{display:flex;gap:11px;align-items:center}
+#seal{flex-shrink:0;width:55px;height:55px;filter:drop-shadow(0 3px 3px #13020c55)}
+#change{border-radius:25px;background:#260f1a80;font-size:14px;min-height:44px}
+#ticket{background:linear-gradient(150deg,#db2b47,#aa1734);border-color:#ffbc56}
+.blank{background:radial-gradient(circle at 50% 50%,#dd627055 2px,transparent 3px),#770f27}
+#actions #sync{font-size:13px;color:#d4b4bf}
+#actions #saved{font-size:13px;color:#ade7c2;display:flex;align-items:center;gap:6px;line-height:1.35}
+#saved svg{flex-shrink:0}
+#share{margin-top:15px;text-align:center;background:#37212a;border:1px solid #65414c}
+#notice{font-weight:600}
+#storage{border-left:3px solid #ffcc65;padding-left:10px}
+#actions .buttons{margin-bottom:14px}
+@media(max-width:355px),(orientation:landscape) and (max-height:520px){
+ #playingTitle{gap:6px}#seal{width:38px;height:38px}
+ #label{font-size:24px}#change{font-size:13px;padding:5px 9px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #seal{display:none}#label{font-size:21px}#mode{white-space:nowrap}
+ #share{margin-top:7px}#change{padding:4px 6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cell{transition:color .12s,background-color .14s,box-shadow .14s}
+ .row.complete .cell{animation:glow .35s ease-out}
+ @keyframes glow{50%{box-shadow:0 0 14px #ffcc65}}
+}
+</style>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="icon" href="logo-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+<body>
+<main>
+<section id="choose">
+ <div class="side">
+
+  <header class="brand">
+   <svg id="emblem" viewBox="0 0 80 80" aria-hidden="true">
+    <g transform="rotate(-10 40 40)">
+     <rect x="4" y="15" width="66" height="53" rx="10" fill="#ac1938" stroke="#ffcc65" stroke-width="2"/>
+     <path d="M12 28H62M12 39H62M12 50H62M12 61H62M12 28V61M22 28V61M32 28V61M42 28V61M52 28V61M62 28V61" stroke="#ffebc6" stroke-width="1.8"/>
+     <path d="M13 29h8v9h-8zm10 11h8v9h-8zm10 11h8v9h-8z" fill="#ffcc65"/>
+     <path d="M14 22h19" stroke="#ffcc65" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <circle cx="58" cy="27" r="20" fill="#ffcc65" stroke="#361421" stroke-width="3"/>
+    <circle cx="58" cy="27" r="14" fill="#fff5e4"/>
+    <path d="M52 20h12l-8 15" fill="none" stroke="#9a1630" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <div><div class="kicker">OYUNCU KARTI</div><h1>Kasabın Tombalası</h1></div>
+  </header>
+  <div class="tabs" role="group" aria-label="Kart kaynağı">
+   <button id="qrTab" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h4v3M18 11v2M12 18h1" stroke="currentColor" stroke-width="2" fill="none"/></svg>QR kodu</button>
+   <button id="pdfTab" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v14H2zM2 8h16M2 12h16M8 8v9M13 8v9" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Hazır kartlar</button>
+  </div>
+ </div>
+ <div class="panel" id="paste">
+  <h2>Kartını aç</h2>
+  <p>Bir kart bağlantın veya uyumlu bir QR kodun varsa aşağıya yapıştır. Hazır bir kart seçmek için Hazır kartlar sekmesine geç.</p>
+  <form id="inputForm" autocomplete="off">
+   <label for="code">Kart bağlantısı veya QR metni</label>
+   <input id="code" placeholder="t1.90.1.…" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="error" required>
+   <p id="error" role="alert" hidden></p>
+   <button class="primary" type="submit">Kartı aç</button>
+  </form>
+  <button id="recent" hidden></button>
+ </div>
+ <div id="pdf" class="panel" hidden>
+  <h2>Hazır kartlar</h2>
+  <p>Bu oyunun çekilişi için <strong>Özgün · 99</strong> seç. Klasik kartlar için 1–90 arasında ayrı bir çekiliş gerekir.</p>
+  <div class="modes" role="group" aria-label="Oyun türü">
+   <button id="m90" aria-pressed="false">Klasik · 90<small>3 sıra · 15 taş</small></button>
+   <button id="m99" aria-pressed="false">Özgün · 99<small>4 sıra · 16 taş</small></button>
+  </div>
+  <strong>Kart numarası</strong>
+  <div id="numbers" role="group" aria-label="Kart numarası"></div>
+  <p id="guide">Önce oyun türünü seç.</p>
+  <p id="legend" hidden>● Önceki işaretlerin var</p>
+  <button id="resume" hidden></button>
+ </div>
+</section>
+<section id="prompt" class="panel" hidden>
+ <svg width="54" height="54" viewBox="0 0 60 60" aria-hidden="true">
+  <circle cx="30" cy="30" r="29" fill="#ffcc65"/>
+  <path d="M12 30a18 18 0 1 0 4-11l-4 5m-1-12v12h12M30 19v12l9 5" stroke="#3a1324" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4"/>
+ </svg>
+ <div class="kicker" id="pending"></div>
+ <h2 id="question" tabindex="-1"></h2>
+ <p id="explain"></p>
+ <button class="primary" id="continue">Devam et</button>
+ <button id="clean">Baştan başla</button>
+ <button id="cancel">Başka kart aç</button>
+</section>
+<section id="play" hidden>
+ <div id="head">
+  <header class="bar">
+   <div id="playingTitle"><div><div id="mode" class="kicker"></div><h1 id="label" tabindex="-1"></h1></div></div>
+   <button id="change"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14l-4-4M17 14H3l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kart değiştir</button>
+  </header>
+  <div id="progress" role="status" aria-live="polite" aria-atomic="true">
+   <div class="line"><span id="stage"></span><span id="count"></span></div>
+   <div id="track"><div id="filled"></div></div>
+  </div>
+ </div>
+ <div id="ticket" role="group" aria-label="Tombala kartı"></div>
+ <div id="actions">
+  <div class="buttons">
+   <button id="undo"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2L2 7l5 5M3 7h8a5 5 0 0 1 0 10H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Geri al</button>
+   <button id="clear">Kartı sıfırla</button>
+  </div>
+  <p id="notice">Çıkan sayıya dokun. İşaretini kaldırmak için aynı sayıya tekrar dokun.</p>
+  <p id="sync">Sonucu çekiliş ekranından kontrol edin.</p>
+  <p id="saved" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 10l3 3 5-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span id="saveText"></span></p>
+  <button id="share"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 6-6 5 5"/></svg>Görsel ve kart bağlantısı</button>
+ </div>
+</section>
+<div id="storage" role="status" hidden>Bu tarayıcı kayıt tutamıyor. İşaretlerin yalnızca sayfa açıkken korunur.</div>
+<details>
+ <summary>Nasıl oynanır?</summary>
+ <p id="qrHelp">Her oyuncu kendi kartının QR kodunu okutur. Kod sadece kartın türünü, numarasını ve sayılarını taşır. İsim veya işaret içermez.</p>
+ <p>Çekilen sayı kartında varsa üzerine dokun. İşaretler bu tarayıcıda saklanır.</p>
+ <p>Başka bir uygulamaya geçebilirsin. Kart kapanırsa aynı tarayıcıda aynı kartı aç. İşaretleri korumak için <strong>Devam et</strong>, yeni oyun için <strong>Baştan başla</strong> seç. Gizli sekme kapanırsa veya site verileri silinirse işaretler kaybolabilir.</p>
+ <p><strong>İlk çinko</strong> bir yatay sırayı ilk kapatana, <strong>ikinci çinko</strong> iki yatay sırayı ilk kapatana gider. Kartın tamamını ilk kapatan <strong>tombala</strong> yapar. Aynı taşta bitirenler ödülü paylaşır.</p>
+ <p>Hazır kartlarla oynarken herkes aynı oyun türünü ve farklı bir kart numarasını seçsin. Çekiliş ekranında oluşturulan rastgele kartlar bu listedekilerden farklıdır.</p>
+</details>
+<noscript>İşaretleme yapabilmek için bu dosyayı JavaScript açık bir tarayıcıda aç.</noscript>
+</main>
+<div id="popup" role="dialog" aria-modal="true" aria-labelledby="imageLabel" hidden>
+ <div class="panel">
+  <div class="bar">
+   <h2 id="imageLabel"></h2>
+   <button id="close" aria-label="Kapat"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="shareGrid">
+   <img id="preview" alt="İşaretli tombala kartı">
+   <div>
+    <p id="imgHint">İşaretli kartını kaydetmek için görsele basılı tutabilir veya aşağıdan indirebilirsin.</p>
+    <p id="imgError" hidden>Görsel oluşturulamadı. Bağlantıyı veya kart kodunu kopyalayabilirsin.</p>
+    <a id="download" class="primary">Görseli indir · PNG</a>
+    <div id="copyline"><input id="link" readonly aria-label="Kart kodu"><button id="copy">Kopyala</button></div>
+    <p id="privacy" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+"use strict";
+var decks={"90":[[[0,13,20,34,0,0,67,0,80],[1,18,0,0,0,52,0,74,90],[0,0,21,35,44,57,0,78,0]],[[5,11,0,0,0,51,0,74,81],[0,19,22,35,41,55,0,0,0],[0,0,24,0,46,0,66,75,83]],[[0,0,24,30,0,0,60,73,85],[2,14,29,0,43,0,0,0,90],[7,0,0,33,48,58,68,0,0]],[[2,15,0,36,0,0,61,0,86],[0,0,22,39,0,51,62,71,0],[0,19,26,0,45,57,0,0,87]],[[6,13,0,33,0,55,0,0,82],[0,17,0,0,40,59,64,76,0],[0,0,21,38,47,0,0,77,84]],[[0,0,0,34,45,0,61,72,82],[3,0,27,0,0,54,68,75,0],[9,10,29,0,46,0,0,0,89]],[[0,12,25,30,0,0,62,72,0],[4,0,0,31,42,53,65,0,0],[8,16,0,0,0,58,0,76,80]],[[3,0,23,0,42,52,0,0,83],[0,11,0,32,0,54,63,0,86],[6,15,0,0,49,0,65,70,0]],[[0,16,23,0,0,0,63,73,84],[1,0,28,36,0,50,0,0,88],[7,0,0,39,40,0,67,79,0]],[[0,14,20,0,44,56,0,70,0],[9,0,0,37,48,0,66,79,0],[0,17,28,38,0,0,69,0,87]]],"99":[[[17,68,88,92],[13,52,84,90],[38,55,72,87],[2,26,45,61]],[[13,30,49,52],[71,81,91,98],[6,9,43,85],[11,27,80,96]],[[19,35,39,75],[33,44,59,68],[3,92,98,99],[7,16,63,79]],[[33,53,66,89],[10,15,30,70],[43,56,65,87],[4,40,48,54]],[[54,72,74,93],[41,46,71,89],[17,42,59,67],[14,16,47,82]],[[21,24,64,74],[18,37,61,76],[3,27,57,58],[23,28,29,70]],[[11,50,66,97],[28,36,62,77],[20,75,76,90],[25,42,45,86]],[[69,82,93,94],[7,80,83,95],[1,38,58,62],[4,8,34,40]],[[19,69,86,94],[5,36,56,60],[32,37,57,81],[22,31,47,84]],[[22,44,63,91],[20,48,64,78],[51,67,73,88],[6,12,21,83]]]};
+var fixedOnly=false;
+var card=null, events=[], mode=0, recent="", storage=null, pendingEdits=0;
+var memory=Object.create(null), prefix=fixedOnly?"kasabin.tombala.cep.v1.":"kasabin.tombala.qr.v1.";
+function el(id){return document.getElementById(id)}
+function name(m){return (m===90?"Klasik":"Özgün")+" · "+m}
+function title(c){return name(c.mode)+" · Kart "+c.index}
+var availableOffline=false;
+if(fixedOnly){
+ document.querySelector(".tabs").hidden=true;
+ el("qrHelp").hidden=true;
+}
+var seal=el("emblem").cloneNode(true);
+seal.id="seal";
+el("playingTitle").insertBefore(seal,el("playingTitle").firstChild);
+function indicator(){
+ el("saved").hidden=!storage;
+ el("saveText").textContent=availableOffline?"Kaydedildi · İnternetsiz de açılır":"Bu tarayıcıya kaydedildi";
+}
+function warn(){storage=null;el("storage").hidden=false;indicator()}
+try{
+ storage=window.localStorage;
+ storage.setItem(prefix+"test","1");
+ storage.removeItem(prefix+"test");
+}catch(e){warn()}
+
+// Only the numeric fragment is used. Never navigate to a pasted address.
+function parse(text){
+ if(typeof text!=="string" || text.length>4096)return null;
+ var raw=text.trim();
+ // Some camera apps flatten KartKodu.plain onto a single line on paste.
+ if(raw.slice(0,4)==="KART"){
+  var envelope=/^KART\s+(10|[1-9])\s*\/\s*(90|99)([\d\s]+)(t1\.(90|99)\.(10|[1-9])\.([0-9]+))$/.exec(raw);
+  if(!envelope || envelope[1]!==envelope[6] || envelope[2]!==envelope[5] ||
+     envelope[3].replace(/\s/g,"")!==envelope[7])return null;
+  raw=envelope[4];
+ }
+ if(raw.charAt(0)==="#")raw=raw.slice(1);
+ else if(raw.indexOf("#")!==-1){
+  var pieces=raw.split("#");
+  if(pieces.length!==2 || !/^(https?:\/\/[^/\s]+|file:\/\/\/)\S*$/i.test(pieces[0]))return null;
+  raw=pieces[1];
+ }
+ try{raw=decodeURIComponent(raw)}catch(e){return null}
+ var parts=/^t1\.(90|99)\.(10|[1-9])\.([0-9]+)$/.exec(raw);
+ if(!parts)return null;
+ var m=Number(parts[1]), c=Number(parts[2]), data=parts[3], classic=m===90;
+ if(data.length!==(classic?30:32))return null;
+ var rows=[], values=[], prior=[0,0,0,0,0,0,0,0,0];
+ for(var i=0;i<(classic?3:4);i++){
+  var row=classic?[0,0,0,0,0,0,0,0,0]:[0,0,0,0], previous=-1;
+  for(var j=0;j<(classic?5:4);j++){
+   var n=Number(data.slice(values.length*2,values.length*2+2));
+   if(n<1 || n>m || values.indexOf(n)!==-1 || n<=previous)return null;
+   var col=classic?Math.min(Math.floor(n/10),8):j;
+   if(row[col] || (classic && prior[col]>=n))return null;
+   row[col]=n;prior[col]=n;previous=n;values.push(n);
+  }
+  rows.push(row);
+ }
+ if(classic && prior.indexOf(0)!==-1)return null;
+ return {code:raw,mode:m,index:c,rows:rows,values:values};
+}
+function fixed(m,i){
+ var code="t1."+m+"."+i+".";
+ decks[m][i-1].forEach(function(row){
+  row.forEach(function(n){if(n)code+=("0"+n).slice(-2)});
+ });
+ return parse(code);
+}
+// Keep the original file's keys (e.g. 99-1). Random QR tickets are keyed by
+// their full contents, so equal player numbers never share different cards.
+function key(c){return fixedOnly?c.mode+"-"+c.index:c.code}
+function load(c){
+ var k=key(c), history=memory[k] || [];
+ if(storage){
+  try{
+   var raw=storage.getItem(prefix+k);
+   history=[];
+   if(raw){
+    try{var stored=JSON.parse(raw);if(Array.isArray(stored))history=stored}catch(e){}
+   }
+  }catch(e){warn()}
+ }
+ memory[k]=history.filter(function(n){return c.values.indexOf(n)>=0});
+ return memory[k].slice();
+}
+function marks(list){
+ var picked=[];
+ list.forEach(function(n){
+  var i=picked.indexOf(n);
+  if(i===-1)picked.push(n);else picked.splice(i,1);
+ });
+ return picked;
+}
+function remember(c){
+ recent=key(c);
+ if(storage){
+  try{storage.setItem(prefix+"last",recent)}catch(e){warn()}
+ }
+}
+// Only an explicit edit writes marks. Serialize read-modify-write across tabs
+// with Web Locks when available. Older browsers still re-read on every edit.
+function edit(action){
+ var target=card, k=key(target), started=false;
+ pendingEdits++;
+ el("play").setAttribute("aria-busy","true");
+ function done(){
+  pendingEdits--;
+  el("play").setAttribute("aria-busy",String(pendingEdits>0));
+ }
+ function apply(){
+  started=true;
+  var next=load(target);
+  if(action==="clear")next=[];
+  else if(action==="undo")next.pop();
+  else next.push(action);
+  if(next.length>800)next=marks(next.slice(0,-400)).concat(next.slice(-400));
+  memory[k]=next;
+  if(storage){
+   try{storage.setItem(prefix+k,JSON.stringify(next))}catch(e){warn()}
+  }
+  if(card===target){
+   remember(target);
+   if(action==="clear")showTicket();
+   else sync();
+  }else if(!card)sync();
+  done();
+ }
+ if(storage && navigator.locks){
+  try{
+   navigator.locks.request(prefix+k,apply).catch(function(e){
+    if(started){done();throw e}
+    apply();
+   });
+   return;
+  }catch(e){}
+ }
+ apply();
+}
+function updateRecent(){
+ if(storage){
+  try{recent=storage.getItem(prefix+"last")||""}catch(e){warn()}
+ }
+ var parts=/^(90|99)-(10|[1-9])$/.exec(recent);
+ var last=fixedOnly?(parts && fixed(Number(parts[1]),Number(parts[2]))):parse(recent);
+ var b=el(fixedOnly?"resume":"recent");
+ b.hidden=!last || (fixedOnly && ((mode && last.mode!==mode) || !marks(load(last)).length));
+ b.textContent=last?"Son kart · "+title(last):"";
+ // Bind the action to the same card as the displayed label.
+ b.onclick=last?function(){if(fixedOnly)mode=last.mode;start(last)}:null;
+}
+function explain(){
+ var count=marks(events).length;
+ el("explain").textContent=count?"Bu kartta "+count+" sayı işaretli. Baştan başlarsan önceki işaretler silinir.":"Bu kartın işaretleri başka bir sekmede silindi.";
+}
+function sync(){
+ if(!card){
+  updateRecent();
+  if(!el("pdf").hidden)selectPdf();
+  return;
+ }
+ var latest=load(card);
+ if(JSON.stringify(events)===JSON.stringify(latest))return;
+ events=latest;
+ if(!el("play").hidden){
+  if(!el("popup").hidden)closeImage();
+  refresh();
+ }else if(!el("continue").hidden)explain();
+}
+window.addEventListener("storage",function(e){
+ if(e.key===null || e.key.indexOf(prefix)===0)sync();
+});
+window.addEventListener("pageshow",sync);
+window.addEventListener("focus",sync);
+document.addEventListener("visibilitychange",function(){
+ if(!document.hidden)sync();
+});
+function screen(which){
+ if(!el("popup").hidden)closeImage();
+ ["choose","play","prompt"].forEach(function(id){el(id).hidden=id!==which});
+ document.querySelector("details").open=false;
+ window.scrollTo(0,0);
+ if(which==="prompt")el("question").focus();
+ if(which==="play")el("label").focus();
+}
+function changeHash(code){
+ if(fixedOnly)return;
+ var next=code?"#"+code:"";
+ if(location.hash===next)return;
+ try{history.replaceState(null,"",location.href.split("#")[0]+next)}catch(e){}
+}
+function selectPdf(){
+ [90,99].forEach(function(m){el("m"+m).setAttribute("aria-pressed",String(mode===m))});
+ var any=false;
+ for(var i=1;i<=10;i++){
+  var b=el("pick"+i), count=mode && marks(load(fixed(mode,i))).length;
+  b.disabled=!mode;
+  b.className=count?"saved":"";
+  b.setAttribute("aria-label","Kart "+i+(count?", "+count+" işaret":""));
+  if(count)any=true;
+ }
+ el("legend").hidden=!any;
+ el("guide").textContent=mode?"Başka bir oyuncunun almadığı bir kart numarası seç.":"Önce oyun türünü seç.";
+}
+function tab(pdf){
+ el("pdf").hidden=!pdf;
+ el("paste").hidden=pdf;
+ el("pdfTab").setAttribute("aria-pressed",String(pdf));
+ el("qrTab").setAttribute("aria-pressed",String(!pdf));
+ if(pdf)selectPdf();
+}
+function invalid(bad){
+ el("error").hidden=!bad;
+ el("code").setAttribute("aria-invalid",String(bad));
+ el("error").textContent=bad?"Kart okunamadı. QR kodunu tekrar okut veya bağlantının tamamını yapıştır.":"";
+}
+function choose(bad){
+ document.title="Kasabın Tombalası • Oyuncu kartı";
+ card=null;
+ events=[];
+ el("ticket").textContent="";
+ el("code").value="";
+ updateRecent();
+ invalid(bad===true);
+ tab(fixedOnly);
+ screen("choose");
+}
+function start(c){
+ if(!c){invalid(true);return}
+ card=c;
+ changeHash(c.code);
+ document.title=title(card)+" • Kasabın Tombalası";
+ events=load(c);
+ var count=marks(events).length;
+ if(!count){remember(c);showTicket();return}
+ el("pending").textContent=title(card);
+ el("question").textContent="Kaldığın yerden devam mı?";
+ explain();
+ el("continue").hidden=false;
+ el("clean").textContent="Baştan başla";
+ el("cancel").textContent="Başka kart aç";
+ el("cancel").onclick=change;
+ screen("prompt");
+}
+function route(){
+ if(fixedOnly){choose();return}
+ var c=parse(location.hash);
+ if(c)start(c);else choose(!!location.hash);
+}
+function change(){changeHash("");choose();el(fixedOnly?"m99":"qrTab").focus()}
+function refresh(){
+ var picked=marks(events), total=card.values.length, full=0, jobs=[];
+ card.rows.forEach(function(row,r){
+  var remaining=row.filter(function(n){return n && picked.indexOf(n)<0});
+  if(!remaining.length)full++;
+  else if(remaining.length===1)jobs.push(remaining[0]);
+  el("row"+r).className=remaining.length?"row":"row complete";
+ });
+ card.values.forEach(function(n){el("cell"+n).setAttribute("aria-pressed",String(picked.indexOf(n)!==-1))});
+ var stage=el("stage");
+ stage.textContent=picked.length===total?"Kart tamamlandı":full?full+" sıra tamam":picked.length?"Kalan "+(total-picked.length)+" sayı":"İşaretlenen";
+ stage.className=full?"done":"";
+ el("count").textContent=picked.length+" / "+total;
+ el("filled").style.width=(100*picked.length/total)+"%";
+ var note="Çıkan sayıya dokun. Tekrar dokunursan işaret kalkar.";
+ if(picked.length===total)note="Tüm sayılar işaretli. Çekilen sayılarla karşılaştır.";
+ else if(jobs.length)note=jobs.length===1?jobs[0]+" çıkarsa sıra tamamlanır.":"Bu sayılardan her biri bir sıra kapatır → "+jobs.join(", ");
+ else if(full)note="Altın renkli sıralar tamamlandı. Diğer sayıları takip et.";
+ el("notice").textContent=note;
+ el("undo").disabled=events.length===0;
+ el("clear").disabled=events.length===0;
+ indicator();
+}
+function showTicket(){
+ events=load(card);
+ var board=el("ticket");
+ board.className=card.mode===99?"square":"";
+ board.textContent="";
+ card.rows.forEach(function(row,r){
+  var line=document.createElement("div");
+  line.id="row"+r;
+  line.setAttribute("role","group");
+  line.setAttribute("aria-label",(r+1)+". sıra");
+  row.forEach(function(n){
+   var b=document.createElement(n?"button":"span");
+   b.className=n?"cell":"blank";
+   if(n){
+    b.id="cell"+n;b.textContent=n;
+    b.onclick=function(){edit(n)};
+   }else b.setAttribute("aria-hidden","true");
+   line.appendChild(b);
+  });
+  board.appendChild(line);
+ });
+ el("mode").textContent=name(card.mode);
+ el("label").textContent="Kart "+card.index;
+ screen("play");
+ refresh();
+}
+function clear(){
+ el("pending").textContent=title(card);
+ el("question").textContent="Kart sıfırlansın mı?";
+ el("explain").textContent="Bu karttaki tüm işaretler silinecek. Diğer kartların korunacak.";
+ el("continue").hidden=true;
+ el("clean").textContent="Evet, sıfırla";
+ el("cancel").textContent="Vazgeç";
+ el("cancel").onclick=showTicket;
+ screen("prompt");
+}
+function makeImage(){
+ var classic=card.mode===90, w=classic?1800:1440;
+ var side=classic?72:80, gap=classic?12:15, cw=(w-2*side-gap*(classic?8:3))/(classic?9:4);
+ var ch=classic?210:250, top=310, end=top+(ch+gap)*card.rows.length-gap, h=end+170;
+ var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+ var ctx=canvas.getContext("2d"), ink="#37121f", gold="#ffce69", paper="#fff7e9", cherry="#ad1e3b";
+ function box(x,y,l,t,r,fill){
+  ctx.beginPath();ctx.moveTo(x+r,y);
+  ctx.arcTo(x+l,y,x+l,y+t,r);ctx.arcTo(x+l,y+t,x,y+t,r);
+  ctx.arcTo(x,y+t,x,y,r);ctx.arcTo(x,y,x+l,y,r);
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+ }
+ function text(s,x,y,sz,color,align){
+  ctx.font="bold "+sz+"px Arial, sans-serif";ctx.fillStyle=color;
+  ctx.textAlign=align||"left";ctx.textBaseline="middle";ctx.fillText(String(s),x,y);
+ }
+ function dot(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle=ink;ctx.fillRect(0,0,w,240);
+ ctx.fillStyle=gold;ctx.fillRect(0,236,w,7);
+ text("KASABIN TOMBALASI",side,69,38,gold);
+ text("Kart "+card.index,side,157,94,paper);
+ text(classic?"Klasik":"Özgün",w-side-191,124,62,paper,"right");
+ dot(w-side-75,120,79,gold);dot(w-side-75,120,63,paper);
+ text(card.mode,w-side-75,124,72,cherry,"center");
+ var picked=marks(events);
+ box(side-20,top-20,w-2*side+40,end-top+40,36,cherry);
+ card.rows.forEach(function(row,r){
+  var done=row.every(function(n){return !n || picked.indexOf(n)!==-1});
+  row.forEach(function(n,i){
+   var x=side+(cw+gap)*i,y=top+(ch+gap)*r, hit=picked.indexOf(n)!==-1;
+   box(x,y,cw,ch,19,!n?"#74162b":done?gold:hit?ink:paper);
+   if(!n)return;
+   text(n,x+cw/2,y+ch/2+7,classic?107:138,hit&&!done?paper:ink,"center");
+   if(hit){
+    ctx.strokeStyle=done?ink:gold;ctx.lineWidth=9;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(x+cw-53,y+29);ctx.lineTo(x+cw-43,y+39);ctx.lineTo(x+cw-20,y+16);ctx.stroke();
+   }
+  });
+ });
+ text("İşaretlenen  "+picked.length+" / "+card.values.length,side,end+95,43,ink);
+ text("Çekilen sayılarla karşılaştır",w-side,end+95,40,cherry,"right");
+ var result=canvas.toDataURL("image/png");
+ if(!/^data:image\/png;base64,/.test(result))throw Error("PNG");
+ return result;
+}
+function share(){
+ sync();
+ var online=location.protocol==="https:" || location.protocol==="http:";
+ el("imageLabel").textContent=title(card);
+ el("preview").hidden=el("imgHint").hidden=el("download").hidden=false;
+ el("imgError").hidden=true;
+ try{
+  var png=makeImage();
+  el("preview").src=png;el("download").href=png;
+  el("download").download="Tombala-"+card.mode+"-Kart-"+card.index+".png";
+ }catch(e){
+  el("preview").hidden=el("imgHint").hidden=el("download").hidden=true;
+  el("imgError").hidden=false;
+ }
+ el("copy").textContent="Kopyala";
+ el("link").value=online?location.origin+location.pathname+"#"+card.code:card.code;
+ el("link").setAttribute("aria-label",online?"Kart bağlantısı":"Kart kodu");
+ el("privacy").textContent=online?"Bağlantı yalnızca kartını taşır. İşaretlerin ve adın paylaşılmaz.":"Bu kodu kart.html dosyasına yapıştırabilirsin. Kod yalnızca kartını taşır.";
+ el("popup").hidden=false;
+ document.querySelector("main").inert=true;
+ document.body.style.overflow="hidden";
+ el("popup").scrollTop=0;
+ el("close").focus();
+}
+function closeImage(){
+ el("popup").hidden=true;
+ document.body.style.overflow="";
+ document.querySelector("main").inert=false;
+ el("preview").removeAttribute("src");
+ el("download").removeAttribute("href");
+ el("link").value="";
+ el("share").focus();
+}
+function selectLink(){
+ var link=el("link");link.focus();link.select();link.setSelectionRange(0,link.value.length);
+}
+function legacyCopy(){
+ selectLink();
+ var copied=false;
+ try{copied=document.execCommand("copy")}catch(e){}
+ if(copied)el("copy").textContent="Kopyalandı";
+ else el("privacy").textContent="Seçili metne basılı tutarak kopyalayabilirsin.";
+}
+el("copy").onclick=function(){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(el("link").value).then(function(){el("copy").textContent="Kopyalandı"},legacyCopy);
+ }else legacyCopy();
+};
+el("link").onclick=selectLink;
+el("close").onclick=closeImage;
+el("popup").onclick=function(e){if(e.target===this)closeImage()};
+document.addEventListener("keydown",function(e){if(!el("popup").hidden && e.key==="Escape")closeImage()});
+el("share").onclick=share;
+el("change").onclick=change;
+el("continue").onclick=function(){remember(card);showTicket()};
+el("clean").onclick=function(){edit("clear")};
+el("clear").onclick=clear;
+el("undo").onclick=function(){edit("undo")};
+el("inputForm").onsubmit=function(e){e.preventDefault();start(parse(el("code").value))};
+el("code").oninput=function(){invalid(false)};
+el("pdfTab").onclick=function(){tab(true)};
+el("qrTab").onclick=function(){tab(false)};
+el("m90").onclick=function(){mode=90;sync()};
+el("m99").onclick=function(){mode=99;sync()};
+[1,6].forEach(function(first){
+ var row=document.createElement("div");row.className="numbers";
+ for(var i=first;i<first+5;i++){
+  var b=document.createElement("button");
+  b.textContent=i;b.id="pick"+i;
+  b.onclick=function(){start(fixed(mode,Number(this.textContent)))};
+  row.appendChild(b);
+ }
+ el("numbers").appendChild(row);
+});
+window.addEventListener("hashchange",route);
+route();
+// Keep the offline copy strictly scoped to the card page. Local files,
+// private browsing and older browsers work without a service worker.
+if(!fixedOnly && location.pathname.endsWith("/kart.html") && window.isSecureContext &&
+   (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1") &&
+   "serviceWorker" in navigator){
+ try{
+  navigator.serviceWorker.register("./kart-sw.js",{scope:"./kart.html"})
+   .then(function(){return navigator.serviceWorker.ready})
+   .then(function(){
+    var page=new URL("./kart.html",location.href).href;
+    return caches.match(page,{cacheName:"kasabin-card-html-v3:"+page});
+   }).then(function(hit){availableOffline=!!hit;indicator()}).catch(function(){});
+ }catch(e){}
+}
+})();
+</script>
+</body>
+</html>

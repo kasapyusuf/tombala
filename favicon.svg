@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <!-- Arka plan -->
+  <rect width="600" height="600" rx="80" fill="#DC2626"/>
+
+  <!-- KASABIN -->
+  <text
+    x="300"
+    y="245"
+    text-anchor="middle"
+    font-family="Arial Black, Impact, sans-serif"
+    font-size="140"
+    fill="#FFFFFF"
+    textLength="500"
+    lengthAdjust="spacingAndGlyphs"
+  >
+    KASABIN
+  </text>
+
+  <!-- TOMBALASI -->
+  <text
+    x="300"
+    y="355"
+    text-anchor="middle"
+    font-family="Arial Black, Impact, sans-serif"
+    font-size="115"
+    fill="#FFFFFF"
+    textLength="500"
+    lengthAdjust="spacingAndGlyphs"
+  >
+    TOMBALASI
+  </text>
+
+  <!-- Kasap Bıçağı (zemini yaran efekt) -->
+  <path
+    d="
+      M100 460
+      L470 460
+      C520 460 540 480 540 500
+      C540 520 520 540 490 540
+      L100 540
+      Z
+    "
+    fill="#F2F2F2"
+  />
+
+  <!-- Bıçak ağzı -->
+  <path
+    d="
+      M100 460
+      L470 460
+      L450 440
+      L120 440
+      Z
+    "
+    fill="#E5E5E5"
+  />
+
+  <!-- Sap -->
+  <rect x="60" y="465" width="60" height="70" rx="18" fill="#2B2B2B"/>
+  <circle cx="90" cy="500" r="6" fill="#777"/>
+</svg>
