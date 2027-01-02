@@ -11,10 +11,10 @@ Türkçe sesli anonslarla 1–99 arasında tekrarsız sayı çeken bir tombala o
 Proje klasöründe Python 3 ile yerel bir sunucu başlatın. Paket kurulumu veya derleme gerekmez.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8002 --bind 127.0.0.1
 ```
 
-Aynı cihazda [çekiliş ekranını](http://127.0.0.1:8000/) ve [oyuncu kartını](http://127.0.0.1:8000/kart.html) ayrı sekmelerde deneyin. Farklı telefonlarla oynamak için dosyaları herkesin erişebildiği statik bir sunucuda yayımlayın.
+Aynı cihazda [çekiliş ekranını](http://127.0.0.1:8002/) ve [oyuncu kartını](http://127.0.0.1:8002/kart.html) ayrı sekmelerde deneyin. Farklı telefonlarla oynamak için dosyaları herkesin erişebildiği statik bir sunucuda yayımlayın.
 
 ### Kart seçimi ve çekiliş
 
@@ -33,7 +33,7 @@ Sekmeyi değiştirmek otomatik çekilişi durdurur. Çekiliş ve kartlar arasın
 
 ## English
 
-Run the Python 3 command above from the project folder. Open the [caller](http://127.0.0.1:8000/) and a [player card](http://127.0.0.1:8000/kart.html) in separate tabs. The command serves this device only. For multiple phones, use a static host everyone can reach. The interface is in Turkish.
+Run the Python 3 command above from the project folder. Open the [caller](http://127.0.0.1:8002/) and a [player card](http://127.0.0.1:8002/kart.html) in separate tabs. The command serves this device only. For multiple phones, use a static host everyone can reach. The interface is in Turkish.
 
 1. Use **Kartları Oluştur** to generate 1–10 random cards. Share the link under each card or copy its 16 numbers onto paper. Card links stay available under **Oyuncu kartları** during the draw.
 2. For preset cards, open `kart.html` and choose **Hazır kartlar → Özgün · 99**. Pick a different preset card for each player. These are independent of the randomly generated cards. The classic 90-ball cards require a separate 1–90 caller.
