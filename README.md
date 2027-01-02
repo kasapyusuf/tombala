@@ -25,7 +25,7 @@ Aynı cihazda [çekiliş ekranını](http://127.0.0.1:8000/) ve [oyuncu kartın�
 
 ### Gizlilik ve sınırlar
 
-Sekmeyi değiştirmek otomatik çekilişi durdurur. Çekiliş ve kartlar arasında otomatik eşitleme yoktur. Yeni turda her oyuncu kendi kartını sıfırlar. Sayfayı yenilemek çekilişi sıfırlar. Kart işaretleri tarayıcının `localStorage` alanında kalır. Kart bağlantısı yalnızca kart bilgilerini taşır. İndirilen görsel işaretleri de gösterir. Çekiliş sayfası Google Fonts kullanır.
+Sekmeyi değiştirmek otomatik çekilişi durdurur. Çekiliş ve kartlar arasında otomatik eşitleme yoktur. Yeni turda her oyuncu kendi kartını sıfırlar. Sayfayı yenilemek çekilişi sıfırlar. Kart işaretleri tarayıcının `localStorage` alanında kalır. Kart bağlantısı yalnızca kart bilgilerini taşır. İndirilen görsel işaretleri de gösterir. Çekiliş ekranı [Outfit](fonts/LICENSE.txt) yazı tipini yerel dosyalardan yükler.
 
 ## Testler
 
@@ -40,6 +40,6 @@ Run the Python 3 command above from the project folder. Open the [caller](http:/
 3. Select **Oyuna Başla**. Use **Numara Çek** for one draw or **Otomatik Çekiliş** for 3, 5 or 10 second intervals. Numbers from 1 to 99 are drawn without replacement. Turkish speech depends on device support.
 4. Tap a number to mark or unmark it. Claim the first row, second row or full card and check the result against the caller’s board.
 
-**Privacy and limits.** Switching tabs stops automatic draws. Cards and draws do not sync. Each player resets their card before the next round. Reloading resets the draw. Card marks persist in the browser’s `localStorage`. Card links omit marks, while downloaded images include them. The caller page requests its typeface from Google Fonts.
+**Privacy and limits.** Switching tabs stops automatic draws. Cards and draws do not sync. Each player resets their card before the next round. Reloading resets the draw. Card marks persist in the browser’s `localStorage`. Card links omit marks, while downloaded images include them. The caller uses a local copy of [Outfit](fonts/LICENSE.txt) from @fontsource-variable/outfit 6.0.1.
 
 Run `node --test tests/rules.test.js` with Node.js 18 or later to check drawing, resetting and card codes.

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#220e17">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VaTMLQ6wsH2ZBJ4Nprd2LKLU3Mu38Ef8RX+x5Dr4ihc='; style-src 'sha256-haQCaiajaPl/nuIZDSfzpVKSVhr5mArP4v+lW20tS6I='; worker-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Kasabın Tombalası • Oyuncu kartı</title>
 <style>
 *{box-sizing:border-box}
@@ -749,7 +749,7 @@ if(!fixedOnly && location.pathname.endsWith("/kart.html") && window.isSecureCont
    .then(function(){return navigator.serviceWorker.ready})
    .then(function(){
     var page=new URL("./kart.html",location.href).href;
-    return caches.match(page,{cacheName:"kasabin-card-html-v3:"+page});
+    return caches.match(page,{cacheName:"kasabin-card-html-v4:"+page});
    }).then(function(hit){availableOffline=!!hit;indicator()}).catch(function(){});
  }catch(e){}
 }

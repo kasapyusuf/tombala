@@ -79,6 +79,18 @@ function disableSound(id) {
 
 document.addEventListener('DOMContentLoaded', () => {
     initBoard();
+    document.getElementById('create-cards-btn').addEventListener('click', generateAndShowCards);
+    document.getElementById('skip-cards-btn').addEventListener('click', skipToGame);
+    document.getElementById('setup-btn').addEventListener('click', () => requestReset(true));
+    document.getElementById('start-btn').addEventListener('click', startGame);
+    document.getElementById('draw-btn').addEventListener('click', drawNumber);
+    document.getElementById('auto-draw-btn').addEventListener('click', toggleAutoDraw);
+    document.getElementById('voice-btn').addEventListener('click', toggleVoice);
+    document.getElementById('sfx-btn').addEventListener('click', toggleSFX);
+    document.getElementById('reset-btn').addEventListener('click', () => requestReset(false));
+    document.getElementById('back-btn').addEventListener('click', () => requestReset(true));
+    document.getElementById('review-btn').addEventListener('click', closeModal);
+    document.getElementById('new-game-btn').addEventListener('click', () => { closeModal(); resetGameUI(); });
     if (!audio.enabled) disableSound('sfx-btn');
     if (!voiceEnabled) {
         disableSound('voice-btn');
@@ -137,7 +149,7 @@ function generateAndShowCards() {
         const link = document.createElement('a');
         link.href = './kart.html#' + TombalaRules.cardCode(i, cardNumbers);
         link.target = '_blank';
-        link.rel = 'noopener';
+        link.rel = 'noopener noreferrer';
         link.textContent = 'Oyuncu ' + i + ' kartını aç ↗';
         link.setAttribute('aria-label', 'Oyuncu ' + i + ' kartını yeni sekmede aç');
         links.appendChild(link.cloneNode(true));

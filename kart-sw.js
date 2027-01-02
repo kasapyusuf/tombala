@@ -1,7 +1,8 @@
 // Only the card reader is available offline. The drawing page and player data
 // stay outside this cache. All ticket URLs use the same HTML, without a hash.
 const PAGE = new URL('./kart.html', self.location.href).href;
-const CACHE = 'kasabin-card-html-v3:' + PAGE;
+const CACHE = 'kasabin-card-html-v4:' + PAGE;
+const PREVIOUS = 'kasabin-card-html-v3:' + PAGE;
 
 async function update() {
   const response = await fetch(PAGE, { cache: 'no-cache', credentials: 'omit', redirect: 'error' });
@@ -18,7 +19,7 @@ self.addEventListener('install', event => {
   event.waitUntil(update().then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(caches.delete(PREVIOUS).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const request = event.request;

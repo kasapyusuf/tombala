@@ -1,6 +1,9 @@
 """Offline checks. Run from any directory with Python 3.9+ and Node.js 20+."""
 from html.parser import HTMLParser
+import base64
+import hashlib
 import json
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -71,6 +74,21 @@ def main():
             assert {192, 512} <= sizes
             assert "lang=" in html.read_text() and page.ids
             check_page(page)
+            markup = html.read_text(encoding="utf-8-sig")
+            assert "script-src 'self'" in markup and "default-src 'none'" in markup
+            assert 'name="referrer" content="no-referrer"' in markup
+            assert "unsafe-inline" not in markup
+            assert not re.search(r"\son[a-z]+\s*=", markup, re.I), "Use addEventListener"
+            assert "fonts.googleapis.com" not in markup
+    card = (ROOT / "kart.html").read_text(encoding="utf-8")
+    assert "unsafe-inline" not in card
+    for tag in ("script", "style"):
+        block = card.split(f"<{tag}>", 1)[1].split(f"</{tag}>", 1)[0]
+        digest = base64.b64encode(hashlib.sha256(block.encode()).digest()).decode()
+        assert f"{tag}-src 'sha256-{digest}'" in card, "Refresh the card CSP digest"
+    for font in ("latin", "latin-ext"):
+        path = ROOT / "fonts" / f"outfit-{font}-wght-normal.woff2"
+        assert path.read_bytes()[:4] == b"wOF2"
     for script in ROOT.rglob("*.js"):
         if not {"node_modules", ".git"}.intersection(script.relative_to(ROOT).parts):
             subprocess.run(["node", "--check", str(script)], check=True)
